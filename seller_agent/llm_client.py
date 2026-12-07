@@ -107,7 +107,11 @@ class GroqClient:
         return bool(self.api_key)
 
     def _headers(self) -> dict:
-        return {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
+        return {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "curl/8.0.0",
+        }
 
     def list_models(self) -> list[str]:
         if not self.api_key:
